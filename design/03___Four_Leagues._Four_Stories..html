@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Slide 03 — Four Leagues. Four Investment Stories.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #080A0F;
+    --navy: #101B30;
+    --blue: #287BFF;
+    --gold: #D9B56D;
+    --ivory: #F3EFE7;
+    --silver: #A9B0BC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: radial-gradient(circle at 75% 20%, #101B30 0%, #080A0F 65%);
+    color: var(--ivory); font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased;
+  }
+  .slide { position: relative; width: 1280px; height: 720px; padding: 30px 56px; overflow: hidden; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .slide-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+  }
+  .slide-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .comm-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--gold); }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; line-height: 1.08;
+    color: var(--ivory); margin-bottom: 20px;
+  }
+
+  .arena-grid {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  /* 4 Dimensional League Panels */
+  .league-bars {
+    display: flex; flex-direction: column; gap: 14px; justify-content: space-between;
+  }
+  .league-panel {
+    padding: 18px 22px; border-radius: 14px;
+    background: rgba(16, 27, 48, 0.55); border: 1px solid rgba(243, 239, 231, 0.1);
+    backdrop-filter: blur(16px); cursor: pointer; transition: all 0.3s ease;
+  }
+  .league-panel.leader {
+    background: linear-gradient(135deg, rgba(217,181,109,0.16) 0%, rgba(16,27,48,0.85) 100%);
+    border-color: rgba(217, 181, 109, 0.55);
+    box-shadow: 0 12px 32px rgba(217, 181, 109, 0.12);
+  }
+  .league-panel.challenger {
+    background: linear-gradient(135deg, rgba(40,123,255,0.18) 0%, rgba(16,27,48,0.8) 100%);
+    border-color: rgba(40, 123, 255, 0.55);
+  }
+  .lp-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .lp-name { font-size: 18px; font-weight: 700; letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
+  .lp-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px;
+  }
+  .badge-gold { background: rgba(217,181,109,0.2); color: var(--gold); border: 1px solid rgba(217,181,109,0.4); }
+  .badge-blue { background: rgba(40,123,255,0.2); color: #7EB3FF; border: 1px solid rgba(40,123,255,0.45); }
+  .lp-score { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 600; color: var(--ivory); }
+  .leader .lp-score { color: var(--gold); }
+  .challenger .lp-score { color: #7EB3FF; }
+
+  .bar-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(243,239,231,0.08); overflow: hidden; margin-bottom: 8px; }
+  .bar-fill { height: 100%; border-radius: 999px; animation: growBar 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes growBar { from { width: 0; } }
+  .fill-gold { background: linear-gradient(90deg, #B88E3D, #D9B56D); }
+  .fill-blue { background: linear-gradient(90deg, #1E5BC6, #287BFF); }
+  .fill-silver { background: rgba(169, 176, 188, 0.45); }
+  .lp-note { font-size: 12px; color: var(--silver); }
+
+  /* Scorecard Matrix */
+  .scorecard-wrap {
+    padding: 22px 26px; border-radius: 16px;
+    background: rgba(16, 27, 48, 0.52); border: 1px solid rgba(217, 181, 109, 0.22);
+    backdrop-filter: blur(18px);
+  }
+  .sc-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px; display: flex; justify-content: space-between;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--silver); text-align: right; padding: 10px 12px; border-bottom: 1px solid rgba(243,239,231,0.14);
+  }
+  th:first-child { text-align: left; }
+  th.col-ipl { color: var(--gold); }
+  th.col-wpl { color: #7EB3FF; }
+  td {
+    padding: 11px 12px; font-size: 14px; border-bottom: 1px solid rgba(243,239,231,0.06);
+    text-align: right; font-family: 'JetBrains Mono', monospace; color: var(--silver);
+  }
+  td:first-child { text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ivory); font-weight: 500; }
+  td.col-ipl { color: var(--ivory); font-weight: 600; background: rgba(217,181,109,0.05); }
+  td.col-wpl { color: #A9CBFF; background: rgba(40,123,255,0.05); }
+  tr.total-row td {
+    border-top: 1px solid rgba(217, 181, 109, 0.4); border-bottom: none;
+    padding-top: 14px; font-size: 17px; font-weight: 700; color: var(--ivory);
+  }
+  tr.total-row td.col-ipl { color: var(--gold); }
+  tr.total-row td.col-wpl { color: #7EB3FF; }
+
+  .footer {
+    position: absolute; bottom: 24px; left: 56px; right: 56px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .source-note { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--silver); opacity: 0.75; }
+  .notes-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); background: rgba(16, 27, 48, 0.75); border: 1px solid rgba(217, 181, 109, 0.35);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .notes-drawer {
+    position: absolute; inset: 0; z-index: 50; background: rgba(8, 10, 15, 0.94); backdrop-filter: blur(24px);
+    padding: 56px 72px; display: none; flex-direction: column; justify-content: center; gap: 24px;
+  }
+  .notes-drawer.open { display: flex; }
+  .notes-close {
+    position: absolute; top: 32px; right: 48px; background: transparent; border: 1px solid rgba(243,239,231,0.25);
+    color: var(--ivory); padding: 8px 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer;
+  }
+  .notes-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .notes-text { font-size: 17px; line-height: 1.6; color: var(--ivory); max-width: 920px; }
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 960px; }
+  .notes-card { padding: 20px 24px; border-radius: 12px; background: rgba(16, 27, 48, 0.6); border: 1px solid rgba(217, 181, 109, 0.2); }
+  .notes-card p { font-size: 14px; line-height: 1.55; color: var(--silver); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-bar">
+    <div class="slide-tag">Slide 03 / 12 · League Evaluation</div>
+    <div class="comm-quote">"We evaluated the ecosystem before evaluating the investment."</div>
+  </div>
+
+  <h2>Not every sporting opportunity is an investable opportunity.</h2>
+
+  <div class="arena-grid">
+    <div class="league-bars">
+      <div class="league-panel leader">
+        <div class="lp-head">
+          <div class="lp-name">IPL <span class="lp-badge badge-gold">Commercial Leader</span></div>
+          <div class="lp-score">6.95</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-gold" style="width: 69.5%;"></div></div>
+        <div class="lp-note">Unmatched commercial scale (10/10), sustainability (9/10) &amp; exit depth.</div>
+      </div>
+
+      <div class="league-panel challenger">
+        <div class="lp-head">
+          <div class="lp-name">WPL <span class="lp-badge badge-blue">Growth Challenger</span></div>
+          <div class="lp-score">4.75</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-blue" style="width: 47.5%;"></div></div>
+        <div class="lp-note">Exceptional historical (9/10) &amp; future growth (8/10), but accessibility (2/10) lags.</div>
+      </div>
+
+      <div class="league-panel">
+        <div class="lp-head">
+          <div class="lp-name">PKL</div>
+          <div class="lp-score">4.00</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-silver" style="width: 40%;"></div></div>
+        <div class="lp-note">Moderate growth &amp; valuation, constrained commercial scale and exit liquidity.</div>
+      </div>
+
+      <div class="league-panel">
+        <div class="lp-head">
+          <div class="lp-name">ISL</div>
+          <div class="lp-score">3.80</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-silver" style="width: 38%;"></div></div>
+        <div class="lp-note">Accessible entry, but lowest financial sustainability (2/10) &amp; risk-exit profile.</div>
+      </div>
+    </div>
+
+    <div class="scorecard-wrap">
+      <div class="sc-title">
+        <span>Weighted League Scorecard (Scale / 10)</span>
+        <span>4 Leagues · 7 Criteria</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Evaluation Criteria</th>
+            <th class="col-ipl">IPL</th>
+            <th class="col-wpl">WPL</th>
+            <th>PKL</th>
+            <th>ISL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Commercial scale</td><td class="col-ipl">10</td><td class="col-wpl">3</td><td>4</td><td>3</td></tr>
+          <tr><td>Historical growth</td><td class="col-ipl">9</td><td class="col-wpl">9</td><td>6</td><td>4</td></tr>
+          <tr><td>Future growth</td><td class="col-ipl">7</td><td class="col-wpl">8</td><td>4</td><td>4</td></tr>
+          <tr><td>Financial sustainability</td><td class="col-ipl">9</td><td class="col-wpl">4</td><td>3</td><td>2</td></tr>
+          <tr><td>Accessibility</td><td class="col-ipl">5</td><td class="col-wpl">2</td><td>3</td><td>5</td></tr>
+          <tr><td>Valuation</td><td class="col-ipl">4</td><td class="col-wpl">5</td><td>6</td><td>6</td></tr>
+          <tr><td>Risk and exit</td><td class="col-ipl">7</td><td class="col-wpl">4</td><td>3</td><td>2</td></tr>
+          <tr class="total-row">
+            <td>Weighted Score</td>
+            <td class="col-ipl">6.95</td>
+            <td class="col-wpl">4.75</td>
+            <td>4.00</td>
+            <td>3.80</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="source-note">Source: Group 7 Weighted League Evaluation Matrix (Research Report)</div>
+    <button class="notes-btn" onclick="document.getElementById('notes').classList.add('open')">Presenter Script &amp; Notes</button>
+  </div>
+
+  <div id="notes" class="notes-drawer">
+    <button class="notes-close" onclick="document.getElementById('notes').classList.remove('open')">Close [ESC]</button>
+    <div>
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-text">"We evaluated the ecosystem before evaluating the investment. Across seven institutional criteria—from commercial scale to exit liquidity—four leagues tell four very different stories. [PAUSE] IPL dominates at 6.95 out of 10. And look closely at WPL, your initial area of interest: it scores 9 on historical growth and 8 on future growth. The momentum is real. But notice its accessibility score: 2 out of 10. That tension is where disciplined investing begins."</div>
+    </div>
+    <div class="notes-grid">
+      <div class="notes-card">
+        <div class="notes-label">Communication Objective (Logos)</div>
+        <p>Demonstrate analytical rigour by comparing all four major Indian leagues objectively, showing why IPL leads commercially while WPL shows high growth but low accessibility.</p>
+      </div>
+      <div class="notes-card">
+        <div class="notes-label">Intended Investor Reaction</div>
+        <p>Trust in the team's structured screening process; curiosity about why WPL's accessibility score is so low.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('notes').classList.remove('open'); });</script>
+</body>
+</html>

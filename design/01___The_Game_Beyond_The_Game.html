@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Slide 01 — The Game Beyond The Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #080A0F;
+    --navy: #101B30;
+    --blue: #287BFF;
+    --gold: #D9B56D;
+    --ivory: #F3EFE7;
+    --silver: #A9B0BC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: var(--obsidian);
+  }
+  .bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.04);
+    animation: slowZoom 22s ease-out forwards;
+  }
+  @keyframes slowZoom {
+    from { transform: scale(1.07); opacity: 0.75; }
+    to { transform: scale(1.0); opacity: 1; }
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(8,10,15,0.96) 0%, rgba(8,10,15,0.84) 44%, rgba(8,10,15,0.32) 76%, rgba(8,10,15,0.18) 100%),
+      linear-gradient(180deg, rgba(8,10,15,0.55) 0%, rgba(8,10,15,0.0) 25%, rgba(8,10,15,0.0) 70%, rgba(8,10,15,0.88) 100%);
+  }
+  .stadium-glow {
+    position: absolute;
+    top: -120px;
+    right: 120px;
+    width: 640px;
+    height: 420px;
+    background: radial-gradient(ellipse at center, rgba(217,181,109,0.18) 0%, rgba(40,123,255,0.08) 45%, transparent 75%);
+    filter: blur(40px);
+    pointer-events: none;
+    animation: pulseGlow 6s ease-in-out infinite alternate;
+  }
+  @keyframes pulseGlow {
+    from { opacity: 0.65; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1.05); }
+  }
+
+  .top-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 34px 56px 0;
+  }
+  .slide-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .slide-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .course-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--silver);
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(16, 27, 48, 0.58);
+    border: 1px solid rgba(217, 181, 109, 0.25);
+    backdrop-filter: blur(12px);
+  }
+
+  .content {
+    position: relative;
+    z-index: 10;
+    padding: 40px 56px 0;
+    max-width: 760px;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ivory);
+    text-shadow: 0 12px 40px rgba(0,0,0,0.75);
+    margin-bottom: 18px;
+  }
+  h1 span.gold {
+    background: linear-gradient(135deg, #F3EFE7 0%, #D9B56D 55%, #B88E3D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle-group {
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 22px;
+  }
+  .subtitle-main {
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--ivory);
+    letter-spacing: 0.01em;
+    margin-bottom: 4px;
+  }
+  .subtitle-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--silver);
+    letter-spacing: 0.02em;
+  }
+
+  .mandate-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 24px;
+    border-radius: 14px;
+    background: rgba(16, 27, 48, 0.65);
+    border: 1px solid rgba(217, 181, 109, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 239, 231, 0.08);
+    backdrop-filter: blur(18px);
+    margin-bottom: 22px;
+  }
+  .mandate-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mandate-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--silver);
+  }
+  .mandate-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .mandate-value.ivory {
+    color: var(--ivory);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(243, 239, 231, 0.16);
+  }
+
+  .team-section {
+    margin-top: 2px;
+  }
+  .team-heading {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 14px;
+    max-width: 680px;
+  }
+  .member-pill {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(8, 10, 15, 0.72);
+    border: 1px solid rgba(243, 239, 231, 0.12);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .member-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ivory);
+  }
+  .member-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 28px;
+    left: 56px;
+    right: 56px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .team-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--silver);
+  }
+  .team-meta strong {
+    color: var(--ivory);
+    font-weight: 500;
+  }
+
+  .notes-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(16, 27, 48, 0.75);
+    border: 1px solid rgba(217, 181, 109, 0.35);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: all 0.25s ease;
+  }
+  .notes-btn:hover {
+    background: rgba(217, 181, 109, 0.18);
+    border-color: var(--gold);
+  }
+
+  .notes-drawer {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: rgba(8, 10, 15, 0.92);
+    backdrop-filter: blur(24px);
+    padding: 56px 72px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .notes-drawer.open { display: flex; }
+  .notes-close {
+    position: absolute;
+    top: 32px;
+    right: 48px;
+    background: transparent;
+    border: 1px solid rgba(243,239,231,0.25);
+    color: var(--ivory);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .notes-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .notes-text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ivory);
+    max-width: 900px;
+  }
+  .notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 8px;
+    max-width: 960px;
+  }
+  .notes-card {
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: rgba(16, 27, 48, 0.6);
+    border: 1px solid rgba(217, 181, 109, 0.2);
+  }
+  .notes-card p { font-size: 14px; line-height: 1.55; color: var(--silver); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtvekxhzGcWRe-Rh6LlMQv2q2btFWdo0aJ1_VPZNeFcpi56VT-eVbk7QSmdznG746nvw68O8nlTfDJds17rwWyYutjUtN_paJumhiXjM1rb5Euug5DR0A53sAQXAfF9g3lXvV1nwg_NHT4-ywIh9SZ0W4nV2_kNP4JlR402UPgDi1xUrOuibNJlIynx5nlycToVbNDkoz71wl53eFZf0HYclh3Fy133-dKPmDcmlPwdJbsIFYcIcZybkk3Cps" alt="Futuristic cricket stadium floating over Indian metropolis" class="bg-image" data-stitch-original-src="31eb94f84264a913===../images/slide1_stadium_hero.jpg">
+  <div class="scrim"></div>
+  <div class="stadium-glow"></div>
+
+  <div class="top-bar">
+    <div class="slide-tag">Slide 01 / 12 · The Opening</div>
+    <div class="course-pill">MANAGERIAL COMMUNICATION · IIM ROHTAK</div>
+  </div>
+
+  <div class="content">
+    <div class="eyebrow">Private NRI Wealth Briefing</div>
+    <h1>THE GAME<br><span class="gold">BEYOND THE GAME</span></h1>
+
+    <div class="subtitle-group">
+      <div class="subtitle-main">India&#39;s Sports &amp; Entertainment Economy</div>
+      <div class="subtitle-sub">A Five-Year Investment Proposition</div>
+    </div>
+
+    <div class="mandate-card">
+      <div class="mandate-item">
+        <span class="mandate-label">Proposed Capital</span>
+        <span class="mandate-value">USD 5,000,000</span>
+      </div>
+      <div class="divider"></div>
+      <div class="mandate-item">
+        <span class="mandate-label">Mandate Horizon</span>
+        <span class="mandate-value ivory">Five-Year Investment Horizon</span>
+      </div>
+    </div>
+
+    <div class="team-section">
+      <div class="team-heading">Presented By · Investment Advisory Team</div>
+      <div class="team-grid">
+        <div class="member-pill"><span class="member-name">Keshav Sahu</span><span class="member-id">IPM05035</span></div>
+        <div class="member-pill"><span class="member-name">Ninad Deshpande</span><span class="member-id">PGP17059</span></div>
+        <div class="member-pill"><span class="member-name">Rahul Sinha</span><span class="member-id">PGP17070</span></div>
+        <div class="member-pill"><span class="member-name">Ritika Gupta</span><span class="member-id">PGP17093</span></div>
+        <div class="member-pill"><span class="member-name">Shambhavi Gupta</span><span class="member-id">PGP17094</span></div>
+        <div class="member-pill"><span class="member-name">Yashwant Kumar</span><span class="member-id">PGP17259</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="team-meta"><strong>Group 7</strong>  |  Section B  |  IIM Rohtak</div>
+    <button class="notes-btn" onclick="document.getElementById(&#39;notes&#39;).classList.add(&#39;open&#39;)">Presenter Script &amp; Notes</button>
+  </div>
+
+  <div id="notes" class="notes-drawer">
+    <button class="notes-close" onclick="document.getElementById(&#39;notes&#39;).classList.remove(&#39;open&#39;)">Close [ESC]</button>
+    <div>
+      <div class="notes-label">Opening Speaker Script</div>
+      <div class="notes-text">&#34;We all know the excitement of a cricket match. [PAUSE — 2s] The roar of eighty thousand people, the tension of the final over. But what if we told you that the real opportunity lies beyond the boundary ropes? Tonight, we are not here to talk about sport as entertainment. We are here to talk about how USD 5 million of your capital can participate in India&#39;s most resilient attention economy over the next five years.&#34;</div>
+    </div>
+    <div class="notes-grid">
+      <div class="notes-card">
+        <div class="notes-label">Communication Objective (Pathos + Ethos)</div>
+        <p>Immediately reframe cricket from emotional spectacle into institutional-grade financial infrastructure, establishing authority and command of the room.</p>
+      </div>
+      <div class="notes-card">
+        <div class="notes-label">Intended Investor Reaction</div>
+        <p>Intrigue and heightened focus: the NRI investor recognises this is a disciplined capital allocation pitch, not a fan presentation.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('notes').classList.remove('open'); });
+</script>
+
+
+</body></html>

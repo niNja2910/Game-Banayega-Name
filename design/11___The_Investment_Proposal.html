@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Slide 11 — The Investment Proposal: Why Should You Say Yes?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #080A0F;
+    --navy: #101B30;
+    --blue: #287BFF;
+    --gold: #D9B56D;
+    --ivory: #F3EFE7;
+    --silver: #A9B0BC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: radial-gradient(circle at 80% 15%, #101B30 0%, #080A0F 65%);
+    color: var(--ivory); font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased;
+  }
+  .slide { position: relative; width: 1280px; height: 720px; padding: 30px 56px; overflow: hidden; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .slide-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+  }
+  .slide-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .ask-pill {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--gold);
+    padding: 6px 14px; border-radius: 999px; background: rgba(217,181,109,0.14); border: 1px solid rgba(217,181,109,0.45);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 600; line-height: 1.05;
+    color: var(--ivory); margin-bottom: 20px;
+  }
+
+  .pillars-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px;
+  }
+  .pillar {
+    padding: 16px 20px; border-radius: 14px;
+    background: rgba(16, 27, 48, 0.65); border: 1px solid rgba(217,181,109,0.3);
+  }
+  .p-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 6px; }
+  .p-desc { font-size: 13.5px; color: var(--ivory); line-height: 1.45; }
+
+  .mid-grid {
+    display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; margin-bottom: 18px;
+  }
+  .rec-card, .exit-card {
+    padding: 18px 22px; border-radius: 14px;
+    background: rgba(16, 27, 48, 0.52); border: 1px solid rgba(243,239,231,0.12);
+  }
+  .card-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--silver); padding-bottom: 8px; border-bottom: 1px solid rgba(243,239,231,0.12); }
+  td { padding: 9px 0; font-size: 14px; border-bottom: 1px solid rgba(243,239,231,0.06); color: var(--ivory); }
+  td:nth-child(2) { font-family: 'JetBrains Mono', monospace; color: var(--gold); font-weight: 600; }
+  td:last-child { color: var(--silver); text-align: right; font-size: 13px; }
+  tr.tot td { border-top: 1px solid rgba(217,181,109,0.4); border-bottom: none; font-weight: 700; padding-top: 10px; }
+
+  .exit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .exit-sub h4 { font-size: 13px; font-weight: 700; color: var(--ivory); margin-bottom: 6px; }
+  .exit-sub ul { list-style: none; font-size: 12.5px; color: var(--silver); line-height: 1.5; }
+  .exit-sub li::before { content: '→ '; color: var(--blue); }
+
+  .ask-quote-box {
+    padding: 16px 24px; border-radius: 14px;
+    background: linear-gradient(90deg, rgba(217,181,109,0.18) 0%, rgba(16,27,48,0.82) 100%);
+    border-left: 3px solid var(--gold);
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; line-height: 1.3; color: var(--ivory);
+  }
+
+  .footer {
+    position: absolute; bottom: 22px; left: 56px; right: 56px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .source-note { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--silver); opacity: 0.75; }
+  .notes-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); background: rgba(16, 27, 48, 0.75); border: 1px solid rgba(217, 181, 109, 0.35);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .notes-drawer {
+    position: absolute; inset: 0; z-index: 50; background: rgba(8, 10, 15, 0.94); backdrop-filter: blur(24px);
+    padding: 56px 72px; display: none; flex-direction: column; justify-content: center; gap: 24px;
+  }
+  .notes-drawer.open { display: flex; }
+  .notes-close {
+    position: absolute; top: 32px; right: 48px; background: transparent; border: 1px solid rgba(243,239,231,0.25);
+    color: var(--ivory); padding: 8px 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer;
+  }
+  .notes-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .notes-text { font-size: 17px; line-height: 1.6; color: var(--ivory); max-width: 920px; }
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 960px; }
+  .notes-card { padding: 20px 24px; border-radius: 12px; background: rgba(16, 27, 48, 0.6); border: 1px solid rgba(217, 181, 109, 0.2); }
+  .notes-card p { font-size: 14px; line-height: 1.55; color: var(--silver); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="top-bar">
+    <div class="slide-tag">Slide 11 / 12 · The Investment Ask</div>
+    <div class="ask-pill">FORMAL MANDATE PROPOSAL</div>
+  </div>
+
+  <h2>Accessibility. Discipline. Flexibility.</h2>
+
+  <div class="pillars-row">
+    <div class="pillar">
+      <div class="p-title">01 · ACCESSIBILITY</div>
+      <div class="p-desc">A listed, currently tradeable investment vehicle with transparent pricing.</div>
+    </div>
+    <div class="pillar">
+      <div class="p-title">02 · DISCIPLINE</div>
+      <div class="p-desc">No immediate commitment to an expensive, illiquid private franchise.</div>
+    </div>
+    <div class="pillar">
+      <div class="p-title">03 · FLEXIBILITY</div>
+      <div class="p-desc">Capital can be redirected into Sun TV if the conditional opportunity does not materialise.</div>
+    </div>
+  </div>
+
+  <div class="mid-grid">
+    <div class="rec-card">
+      <div class="card-lbl">Final Allocation Recommendation</div>
+      <table>
+        <thead><tr><th>Investment</th><th>Amount</th><th style="text-align:right">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Sun TV Network</td><td>USD 3.5M</td><td>Primary investment</td></tr>
+          <tr><td>Franchise opportunity</td><td>USD 1.5M</td><td>Conditional reserve</td></tr>
+          <tr class="tot"><td>Total Mandate</td><td>USD 5.0M</td><td>Five-year mandate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="exit-card">
+      <div class="card-lbl">Execution &amp; Repatriable Exit Pathways</div>
+      <div class="exit-cols">
+        <div class="exit-sub">
+          <h4>Sun TV Network (Listed)</h4>
+          <ul>
+            <li>Eligible NRI repatriable PIS route</li>
+            <li>Exchange-based sale</li>
+            <li>Repatriation of net proceeds subject to applicable rules</li>
+          </ul>
+        </div>
+        <div class="exit-sub">
+          <h4>Private Franchise (Reserve)</h4>
+          <ul>
+            <li>Negotiated minority investment</li>
+            <li>BCCI &amp; FEMA compliance</li>
+            <li>Tag-along, secondary sale or negotiated exit</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ask-quote-box">
+    "We are not asking you to invest in the excitement of a cricket season. We are inviting you to participate in the business infrastructure that makes that excitement commercially valuable."
+  </div>
+
+  <div class="footer">
+    <div class="source-note">Subject to NRI PIS eligibility, FEMA, BCCI, and tax counsel verification.</div>
+    <button class="notes-btn" onclick="document.getElementById('notes').classList.add('open')">Presenter Script &amp; Notes</button>
+  </div>
+
+  <div id="notes" class="notes-drawer">
+    <button class="notes-close" onclick="document.getElementById('notes').classList.remove('open')">Close [ESC]</button>
+    <div>
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-text">"Why should you say yes to this mandate? Three words: Accessibility, Discipline, Flexibility. You enter via Sun TV's repatriable NRI PIS route with clear exchange-based exit, while holding a 1.5-million-dollar conditional option on franchise expansion. [PAUSE] We are not asking you to invest in the excitement of a cricket season. We are inviting you to participate in the business infrastructure that makes that excitement commercially valuable."</div>
+    </div>
+    <div class="notes-grid">
+      <div class="notes-card">
+        <div class="notes-label">Communication Objective (Ethos + Logos + Pathos)</div>
+        <p>Deliver the actual investment ask—answering "How will I exit?" and unifying all three rhetorical pillars into one decisive recommendation.</p>
+      </div>
+      <div class="notes-card">
+        <div class="notes-label">Intended Investor Reaction</div>
+        <p>Readiness to engage: the investor has a clear, actionable, compliant path to commit capital.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('notes').classList.remove('open'); });</script>
+</body>
+</html>

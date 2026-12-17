@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280, initial-scale=1.0">
+<title>Slide 02 — The Opportunity: India Is More Than A Sporting Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #080A0F;
+    --navy: #101B30;
+    --blue: #287BFF;
+    --gold: #D9B56D;
+    --ivory: #F3EFE7;
+    --silver: #A9B0BC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--obsidian); }
+  .bg-image {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center;
+    opacity: 0.92;
+  }
+  .scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(8,10,15,0.97) 0%, rgba(8,10,15,0.88) 48%, rgba(8,10,15,0.35) 82%, rgba(8,10,15,0.25) 100%),
+                linear-gradient(180deg, rgba(8,10,15,0.6) 0%, transparent 20%, transparent 80%, rgba(8,10,15,0.92) 100%);
+  }
+  .top-bar {
+    position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 30px 56px 0;
+  }
+  .slide-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+  }
+  .slide-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .mandate-strip {
+    display: flex; gap: 10px; align-items: center;
+  }
+  .mandate-chip {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(16, 27, 48, 0.72); border: 1px solid rgba(40, 123, 255, 0.35); color: var(--ivory);
+    backdrop-filter: blur(10px);
+  }
+  .mandate-chip.gold { border-color: rgba(217, 181, 109, 0.45); color: var(--gold); }
+
+  .main-grid {
+    position: relative; z-index: 10;
+    padding: 26px 56px 0;
+    display: grid;
+    grid-template-columns: 650px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.08;
+    color: var(--ivory);
+    margin-bottom: 14px;
+  }
+  .key-msg {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+
+  .kpi-stack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    padding: 22px 20px;
+    border-radius: 14px;
+    background: rgba(16, 27, 48, 0.68);
+    border: 1px solid rgba(217, 181, 109, 0.25);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .kpi-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .kpi-card.blue { border-color: rgba(40, 123, 255, 0.35); }
+  .kpi-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .kpi-card.blue .kpi-val { color: var(--blue); }
+  .kpi-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ivory);
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+  .kpi-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--silver);
+    letter-spacing: 0.06em;
+  }
+
+  .ecosystem-box {
+    padding: 20px 24px;
+    border-radius: 14px;
+    background: rgba(8, 10, 15, 0.72);
+    border: 1px solid rgba(243, 239, 231, 0.12);
+    backdrop-filter: blur(14px);
+  }
+  .eco-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: 14px;
+  }
+  .eco-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .eco-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(16, 27, 48, 0.8);
+    border: 1px solid rgba(40, 123, 255, 0.25);
+    font-size: 13px;
+    color: var(--ivory);
+  }
+  .eco-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  .right-mandate {
+    margin-top: 120px;
+    padding: 24px;
+    border-radius: 16px;
+    background: rgba(8, 10, 15, 0.78);
+    border: 1px solid rgba(217, 181, 109, 0.3);
+    backdrop-filter: blur(18px);
+  }
+  .rm-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .rm-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(243, 239, 231, 0.08);
+    font-size: 13px;
+  }
+  .rm-row:last-child { border-bottom: none; }
+  .rm-k { color: var(--silver); }
+  .rm-v { color: var(--ivory); font-weight: 600; text-align: right; }
+  .rm-v.gold { color: var(--gold); font-family: 'JetBrains Mono', monospace; }
+
+  .footer {
+    position: absolute; bottom: 26px; left: 56px; right: 56px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .source-note {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--silver); opacity: 0.75;
+  }
+  .notes-btn {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); background: rgba(16, 27, 48, 0.75); border: 1px solid rgba(217, 181, 109, 0.35);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(12px);
+  }
+  .notes-drawer {
+    position: absolute; inset: 0; z-index: 50; background: rgba(8, 10, 15, 0.94); backdrop-filter: blur(24px);
+    padding: 56px 72px; display: none; flex-direction: column; justify-content: center; gap: 24px;
+  }
+  .notes-drawer.open { display: flex; }
+  .notes-close {
+    position: absolute; top: 32px; right: 48px; background: transparent; border: 1px solid rgba(243,239,231,0.25);
+    color: var(--ivory); padding: 8px 16px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; cursor: pointer;
+  }
+  .notes-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .notes-text { font-size: 17px; line-height: 1.6; color: var(--ivory); max-width: 920px; }
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 960px; }
+  .notes-card { padding: 20px 24px; border-radius: 12px; background: rgba(16, 27, 48, 0.6); border: 1px solid rgba(217, 181, 109, 0.2); }
+  .notes-card p { font-size: 14px; line-height: 1.55; color: var(--silver); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFsQF_b-0A_4f5rjLc6hKy7CPNeEcltLuwDUwo-KXKlZ0M0RrScDE4UscOZ08b6_b5PdWabEKcOXNBUy0MJxGl2SzZcYZsBbRaDRU6aALO4u7m_Xd_UzkqP4UDpkD1T9aDJp2zEc61CycPEYI5OaKsRxNzztMSXZuC4zO2gPUgzDhIKPTeM1Jznz6s8rYgu904AHN6unRWWh2ga1MkcIepsqoIgeSZ9eDAwXaLE9yKB0YY-n-YNAnUCEft_2pF" alt="Futuristic 3D map of India sporting ecosystem" class="bg-image" data-stitch-original-src="7df0438023b0f57c===../images/slide2_india_network.jpg">
+  <div class="scrim"></div>
+
+  <div class="top-bar">
+    <div class="slide-tag">Slide 02 / 12 · The Opportunity</div>
+    <div class="mandate-strip">
+      <span class="mandate-chip gold">NRI MANDATE · USD 5M</span>
+      <span class="mandate-chip">5-YEAR HORIZON</span>
+      <span class="mandate-chip">INITIAL INTEREST: WPL</span>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div>
+      <h2>What if your next investment opportunity was an entire sporting ecosystem?</h2>
+      <div class="key-msg">India is not simply watching sport. It is monetising attention.</div>
+
+      <div class="kpi-stack">
+        <div class="kpi-card">
+          <div class="kpi-val">₹48,390 Cr</div>
+          <div class="kpi-label">IPL Media Rights</div>
+          <div class="kpi-sub">2023–2027 CYCLE · REPORTED</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-val">$20.6 Bn</div>
+          <div class="kpi-label">IPL Enterprise Valuation</div>
+          <div class="kpi-sub">BUSINESS ECOSYSTEM · REPORTED</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">$4.3 Bn</div>
+          <div class="kpi-label">IPL Brand Valuation</div>
+          <div class="kpi-sub">GLOBAL ASSET BENCHMARK</div>
+        </div>
+      </div>
+
+      <div class="ecosystem-box">
+        <div class="eco-title">Seven Interconnected Commercial Revenue Engines</div>
+        <div class="eco-pills">
+          <span class="eco-pill"><span class="eco-dot"></span>Media Rights</span>
+          <span class="eco-pill"><span class="eco-dot"></span>Broadcasting</span>
+          <span class="eco-pill"><span class="eco-dot"></span>Sponsorships</span>
+          <span class="eco-pill"><span class="eco-dot"></span>Advertising</span>
+          <span class="eco-pill"><span class="eco-dot"></span>Franchise Revenues</span>
+          <span class="eco-pill"><span class="eco-dot"></span>Digital Viewership</span>
+          <span class="eco-pill"><span class="eco-dot"></span>Merchandise &amp; Partnerships</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-mandate">
+      <div class="rm-header">Investor Mandate Profile</div>
+      <div class="rm-row"><span class="rm-k">Investor Profile</span><span class="rm-v">NRI High-Net-Worth Individual</span></div>
+      <div class="rm-row"><span class="rm-k">Available Capital</span><span class="rm-v gold">USD 5,000,000</span></div>
+      <div class="rm-row"><span class="rm-k">Investment Horizon</span><span class="rm-v">5 Years (Growth Focus)</span></div>
+      <div class="rm-row"><span class="rm-k">Primary Objective</span><span class="rm-v">Growth in Indian Sports</span></div>
+      <div class="rm-row"><span class="rm-k">Initial Interest</span><span class="rm-v">Women&#39;s Premier League (WPL)</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="source-note">Source: Research Report Industry Figures (IPL 2023–2027 Media Rights &amp; 2026 Valuation Benchmarks)</div>
+    <button class="notes-btn" onclick="document.getElementById(&#39;notes&#39;).classList.add(&#39;open&#39;)">Presenter Script &amp; Notes</button>
+  </div>
+
+  <div id="notes" class="notes-drawer">
+    <button class="notes-close" onclick="document.getElementById(&#39;notes&#39;).classList.remove(&#39;open&#39;)">Close [ESC]</button>
+    <div>
+      <div class="notes-label">Presenter Script</div>
+      <div class="notes-text">&#34;You came to us with a clear mandate: USD 5 million, a five-year horizon, and an initial fascination with the Women&#39;s Premier League. Before we look at a single team, look at the macro engine beneath it. [PAUSE] Forty-eight thousand three hundred and ninety crore rupees in IPL media rights alone. A twenty-point-six-billion-dollar enterprise ecosystem. India is no longer simply watching sport—it is systematically monetising attention across seven interconnected channels.&#34;</div>
+    </div>
+    <div class="notes-grid">
+      <div class="notes-card">
+        <div class="notes-label">Communication Objective (Logos + Pathos)</div>
+        <p>Validate the investor&#39;s instinct (&#34;Why India? Why sports? Why now?&#34;) with undeniable institutional scale while anchoring their exact USD 5M / 5-year mandate.</p>
+      </div>
+      <div class="notes-card">
+        <div class="notes-label">Intended Investor Reaction</div>
+        <p>Confidence that the advisory team understands their mandate and sees Indian sports as a serious, multi-billion-dollar commercial asset class.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('notes').classList.remove('open'); });</script>
+
+
+</body></html>

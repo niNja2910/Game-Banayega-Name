@@ -1,0 +1,6 @@
+{
+  "name": "The Game Beyond The Game — NRI Sports Investment Briefing",
+  "description": "An animated executive investment briefing exploring India's sports and entertainment economy for a USD 5M five-year NRI mandate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
