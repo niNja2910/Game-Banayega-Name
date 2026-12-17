@@ -39,8 +39,8 @@ export const DeckControls: React.FC<DeckControlsProps> = ({
 
   return (
     <>
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[820px]">
-        <div className="relative overflow-hidden rounded-full bg-[#101B30]/88 border border-[#D9B56D]/30 backdrop-blur-xl shadow-[0_16px_40px_rgba(0,0,0,0.65)] px-3 sm:px-5 py-2 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-[780px]">
+        <div className="relative overflow-hidden rounded-full bg-[#101B30]/90 border border-[#D9B56D]/30 backdrop-blur-xl shadow-[0_14px_36px_rgba(0,0,0,0.65)] px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 sm:gap-4">
           {/* Top hairline progress track */}
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#F3EFE7]/8">
             <div
@@ -217,7 +217,7 @@ const SlideOverviewModal: React.FC<SlideOverviewModalProps> = ({
                     {slide.title}
                   </div>
                   <div className="text-[12px] text-[#A9B0BC] line-clamp-2">
-                    {slide.notes.objective}
+                    {slide.summary}
                   </div>
                 </div>
               </button>

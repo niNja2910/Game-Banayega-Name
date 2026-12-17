@@ -4,12 +4,10 @@ import {
   SLIDES_META,
   ScenarioKey,
 } from '../../data/slidesData';
-import { NotesDrawer } from '../NotesDrawer';
 import { SlideBackdrop } from '../SlideBackdrop';
 import { SlideFooter, SlideTopBar } from '../SlideChrome';
 
 export const Slide09: React.FC = () => {
-  const [notesOpen, setNotesOpen] = useState(false);
   const [selectedScenario, setSelectedScenario] = useState<ScenarioKey>('base');
   const meta = SLIDES_META[8];
 
@@ -17,28 +15,27 @@ export const Slide09: React.FC = () => {
 
   return (
     <div
-      className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden text-[#F3EFE7]"
+      className="relative w-full sm:h-full flex flex-col justify-between overflow-x-hidden sm:overflow-hidden text-[#F3EFE7]"
       style={{
         background: 'radial-gradient(circle at 80% 80%, #101B30 0%, #080A0F 65%)',
       }}
     >
-      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-2 lg:pb-6 lg:h-full">
-        <div className="flex flex-wrap justify-between items-center gap-3 mb-3.5">
-          <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.22em] uppercase text-[#D9B56D]">
-            <span className="w-6 h-px bg-[#D9B56D]" aria-hidden="true" />
-            <span>{meta.tag}</span>
-          </div>
+      <SlideTopBar
+        slideTag={meta.tag}
+        rightSlot={
           <div className="font-mono-tech text-[10px] tracking-[0.12em] text-[#A9B0BC] px-3.5 py-1.5 rounded-full bg-[#101B30]/70 border border-[#F3EFE7]/16">
             100% SUN TV DEPLOYMENT MODEL · NOT GUARANTEED
           </div>
-        </div>
+        }
+      />
 
-        <h2 className="font-display text-[32px] md:text-[40px] font-semibold leading-[1.08] text-[#F3EFE7] mb-5 animate-fade-up">
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center px-6 sm:px-[56px] py-2">
+        <h2 className="font-display text-[30px] sm:text-[38px] font-semibold leading-[1.06] text-[#F3EFE7] mb-4 animate-fade-up">
           What could your capital become over five years?
         </h2>
 
         <div
-          className="flex flex-wrap justify-between items-center gap-4 px-7 py-5 rounded-[16px] mb-[22px] border border-[#D9B56D]/50 shadow-[0_16px_40px_rgba(0,0,0,0.45)] animate-fade-up"
+          className="flex flex-wrap justify-between items-center gap-4 px-7 py-4 rounded-[16px] mb-4 border border-[#D9B56D]/50 shadow-[0_16px_40px_rgba(0,0,0,0.45)] animate-fade-up"
           style={{
             background:
               'linear-gradient(90deg, rgba(217,181,109,0.18) 0%, rgba(16,27,48,0.78) 60%, rgba(16,27,48,0.55) 100%)',
@@ -46,10 +43,10 @@ export const Slide09: React.FC = () => {
           }}
         >
           <div>
-            <div className="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#D9B56D] mb-1">
+            <div className="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#D9B56D] mb-0.5">
               {active.label}-Case Modelled Outcome (100% Sun TV Scenario)
             </div>
-            <div className="font-mono-tech text-[28px] md:text-[38px] font-semibold text-[#F3EFE7]">
+            <div className="font-mono-tech text-[26px] sm:text-[34px] font-semibold text-[#F3EFE7]">
               USD 5.00M &rarr;{' '}
               <span className="text-[#D9B56D]">
                 USD {active.proceeds.replace('$', '')}
@@ -57,8 +54,8 @@ export const Slide09: React.FC = () => {
             </div>
           </div>
 
-          <div className="text-right md:pl-7 md:border-l md:border-[#F3EFE7]/16">
-            <div className="font-mono-tech text-[30px] md:text-[36px] font-semibold text-[#D9B56D]">
+          <div className="text-right sm:pl-7 sm:border-l sm:border-[#F3EFE7]/16">
+            <div className="font-mono-tech text-[28px] sm:text-[34px] font-semibold text-[#D9B56D]">
               {active.irr}
             </div>
             <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#A9B0BC] uppercase">
@@ -67,12 +64,12 @@ export const Slide09: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-[26px] items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-[1.25fr_1fr] gap-6 items-stretch">
           <div
-            className="px-6 py-5 rounded-[16px] bg-[#101B30]/56 border border-[#D9B56D]/25 backdrop-blur-lg animate-fade-up overflow-x-auto"
+            className="px-6 py-4 rounded-[16px] bg-[#101B30]/56 border border-[#D9B56D]/25 backdrop-blur-lg animate-fade-up overflow-x-auto flex flex-col justify-between"
             style={{ animationDelay: '160ms' }}
           >
-            <div className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#D9B56D] mb-3 flex justify-between gap-2">
+            <div className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#D9B56D] mb-2.5 flex justify-between gap-2">
               <span>Modelled Financial Scenarios (USD 5M in Sun TV)</span>
               <span>5-Year Horizon</span>
             </div>
@@ -80,7 +77,7 @@ export const Slide09: React.FC = () => {
             <table className="w-full border-collapse">
               <thead>
                 <tr>
-                  <th className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#A9B0BC] text-left py-2.5 px-3 border-b border-[#F3EFE7]/14">
+                  <th className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#A9B0BC] text-left py-2 px-3 border-b border-[#F3EFE7]/14">
                     Metric
                   </th>
                   {(['conservative', 'base', 'optimistic'] as const).map((k) => {
@@ -89,7 +86,7 @@ export const Slide09: React.FC = () => {
                       <th
                         key={k}
                         onClick={() => setSelectedScenario(k)}
-                        className={`font-mono-tech text-[11px] tracking-[0.12em] uppercase text-right py-2.5 px-3 border-b border-[#F3EFE7]/14 cursor-pointer transition-colors ${
+                        className={`font-mono-tech text-[11px] tracking-[0.12em] uppercase text-right py-2 px-3 border-b border-[#F3EFE7]/14 cursor-pointer transition-colors ${
                           k === 'base' || isSelected
                             ? 'text-[#D9B56D]'
                             : 'text-[#A9B0BC] hover:text-[#F3EFE7]'
@@ -111,7 +108,7 @@ export const Slide09: React.FC = () => {
                 ].map((row, idx, arr) => (
                   <tr key={row.label}>
                     <td
-                      className={`py-3 px-3 text-[14px] text-left font-sans-body text-[#F3EFE7] font-medium ${
+                      className={`py-2.5 px-3 text-[14px] text-left font-sans-body text-[#F3EFE7] font-medium ${
                         idx < arr.length - 1 ? 'border-b border-[#F3EFE7]/6' : ''
                       }`}
                     >
@@ -123,7 +120,7 @@ export const Slide09: React.FC = () => {
                         <td
                           key={k}
                           onClick={() => setSelectedScenario(k)}
-                          className={`py-3 px-3 text-[15px] text-right font-mono-tech cursor-pointer transition-colors ${
+                          className={`py-2.5 px-3 text-[14.5px] text-right font-mono-tech cursor-pointer transition-colors ${
                             idx < arr.length - 1 ? 'border-b border-[#F3EFE7]/6' : ''
                           } ${
                             isSel
@@ -144,10 +141,10 @@ export const Slide09: React.FC = () => {
           </div>
 
           <div
-            className="flex flex-col gap-4 animate-fade-up"
+            className="flex flex-col gap-3.5 animate-fade-up"
             style={{ animationDelay: '220ms' }}
           >
-            <div className="px-5 py-[18px] rounded-[16px] bg-[#101B30]/48 border border-[#F3EFE7]/12 flex-1 flex flex-col justify-between">
+            <div className="px-5 py-4 rounded-[16px] bg-[#101B30]/48 border border-[#F3EFE7]/12 flex-1 flex flex-col justify-between">
               <div className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-[#D9B56D] mb-1 flex justify-between">
                 <span>5-Year Net Proceeds Horizon</span>
                 <span>USD Millions</span>
@@ -155,7 +152,7 @@ export const Slide09: React.FC = () => {
 
               <svg
                 viewBox="0 0 420 155"
-                className="w-full h-[145px]"
+                className="w-full h-[140px]"
                 role="img"
                 aria-label="5-Year Net Proceeds Horizon Chart showing Conservative $5.16M, Base $6.77M, and Optimistic $8.53M"
               >
@@ -191,7 +188,6 @@ export const Slide09: React.FC = () => {
                   strokeDasharray="3 3"
                 />
 
-                {/* Optimistic */}
                 <g
                   className="cursor-pointer"
                   onClick={() => setSelectedScenario('optimistic')}
@@ -217,7 +213,6 @@ export const Slide09: React.FC = () => {
                   </text>
                 </g>
 
-                {/* Base */}
                 <g
                   className="cursor-pointer"
                   onClick={() => setSelectedScenario('base')}
@@ -244,7 +239,6 @@ export const Slide09: React.FC = () => {
                   </text>
                 </g>
 
-                {/* Conservative */}
                 <g
                   className="cursor-pointer"
                   onClick={() => setSelectedScenario('conservative')}
@@ -291,11 +285,11 @@ export const Slide09: React.FC = () => {
               </svg>
             </div>
 
-            <div className="px-5 py-4 rounded-[14px] bg-[#080A0F]/72 border border-[#287BFF]/28">
-              <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#7EB3FF] mb-2">
+            <div className="px-5 py-3.5 rounded-[14px] bg-[#080A0F]/72 border border-[#287BFF]/28">
+              <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#7EB3FF] mb-1.5">
                 Key Modelling Assumptions
               </div>
-              <div className="grid grid-cols-2 gap-x-3.5 gap-y-1.5 text-[12.5px] text-[#A9B0BC]">
+              <div className="grid grid-cols-2 gap-x-3.5 gap-y-1 text-[12.5px] text-[#A9B0BC]">
                 <div>
                   <span className="text-[#D9B56D] mr-1">&bull;</span>5-year investment
                   horizon
@@ -320,28 +314,19 @@ export const Slide09: React.FC = () => {
 
       <SlideFooter
         leftContent={
-          <div className="font-mono-tech text-[10px] leading-[1.4] text-[#A9B0BC] opacity-85 max-w-[960px]">
+          <div className="font-mono-tech text-[10px] leading-[1.35] text-[#A9B0BC] opacity-85 max-w-[940px]">
             DISCLOSURE: Modelled projections only, not guaranteed returns. Figures above
             represent a 100% Sun TV deployment scenario from the research report; the
             actual blended return of the proposed 70:30 portfolio requires separate
             modelling.
           </div>
         }
-        onOpenNotes={() => setNotesOpen(true)}
-      />
-
-      <NotesDrawer
-        open={notesOpen}
-        onClose={() => setNotesOpen(false)}
-        notes={meta.notes}
-        slideTitle={meta.title}
       />
     </div>
   );
 };
 
 export const Slide10: React.FC = () => {
-  const [notesOpen, setNotesOpen] = useState(false);
   const [focusedRisk, setFocusedRisk] = useState<string | null>(null);
   const meta = SLIDES_META[9];
 
@@ -375,33 +360,32 @@ export const Slide10: React.FC = () => {
 
   return (
     <div
-      className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden text-[#F3EFE7]"
+      className="relative w-full sm:h-full flex flex-col justify-between overflow-x-hidden sm:overflow-hidden text-[#F3EFE7]"
       style={{
         background: 'radial-gradient(circle at 50% 10%, #101B30 0%, #080A0F 65%)',
       }}
     >
-      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-2 lg:pb-6 lg:h-full">
-        <div className="flex flex-wrap justify-between items-center gap-3 mb-3.5">
-          <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.22em] uppercase text-[#D9B56D]">
-            <span className="w-6 h-px bg-[#D9B56D]" aria-hidden="true" />
-            <span>{meta.tag}</span>
-          </div>
+      <SlideTopBar
+        slideTag={meta.tag}
+        rightSlot={
           <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#7EB3FF] px-3.5 py-1.5 rounded-full bg-[#287BFF]/14 border border-[#287BFF]/40">
             INVESTOR RISK CONTROL ROOM
           </div>
-        </div>
+        }
+      />
 
-        <h2 className="font-display text-[32px] md:text-[38px] font-semibold leading-[1.08] text-[#F3EFE7] mb-[18px] animate-fade-up">
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center px-6 sm:px-[56px] py-2">
+        <h2 className="font-display text-[30px] sm:text-[36px] font-semibold leading-[1.06] text-[#F3EFE7] mb-4 animate-fade-up">
           A credible investment proposition does not hide its risks. It anticipates
           them.
         </h2>
 
         <div
-          className="grid grid-cols-1 md:grid-cols-2 gap-[18px] mb-[18px] animate-fade-up"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 animate-fade-up"
           style={{ animationDelay: '90ms' }}
         >
           <div
-            className="px-[22px] py-[18px] rounded-[14px] border border-[#D9B56D]/55 flex flex-col gap-1.5"
+            className="px-5 py-4 rounded-[14px] border border-[#D9B56D]/55 flex flex-col gap-1"
             style={{
               background:
                 'linear-gradient(135deg, rgba(217,181,109,0.16) 0%, rgba(16,27,48,0.85) 100%)',
@@ -410,10 +394,10 @@ export const Slide10: React.FC = () => {
             <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#D9B56D]">
               Priority Risk 01 · Ecosystem Repricing
             </div>
-            <div className="text-[17px] font-bold text-[#F3EFE7]">
+            <div className="text-[16.5px] font-bold text-[#F3EFE7]">
               Media-Rights Renewal After 2027
             </div>
-            <div className="text-[13.5px] text-[#A9B0BC] leading-[1.45]">
+            <div className="text-[13px] text-[#A9B0BC] leading-[1.42]">
               <strong className="text-[#F3EFE7]">Mitigation:</strong> Monitor rights
               economics continuously; avoid paying entry multiples that assume
               aggressive rights inflation.
@@ -421,7 +405,7 @@ export const Slide10: React.FC = () => {
           </div>
 
           <div
-            className="px-[22px] py-[18px] rounded-[14px] border border-[#D9B56D]/55 flex flex-col gap-1.5"
+            className="px-5 py-4 rounded-[14px] border border-[#D9B56D]/55 flex flex-col gap-1"
             style={{
               background:
                 'linear-gradient(135deg, rgba(217,181,109,0.16) 0%, rgba(16,27,48,0.85) 100%)',
@@ -430,10 +414,10 @@ export const Slide10: React.FC = () => {
             <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#D9B56D]">
               Priority Risk 02 · Liquidity Protection
             </div>
-            <div className="text-[17px] font-bold text-[#F3EFE7]">
+            <div className="text-[16.5px] font-bold text-[#F3EFE7]">
               Private Minority Exit Difficulty
             </div>
-            <div className="text-[13.5px] text-[#A9B0BC] leading-[1.45]">
+            <div className="text-[13px] text-[#A9B0BC] leading-[1.42]">
               <strong className="text-[#F3EFE7]">Mitigation:</strong> Keep 70% in
               exchange-listed Sun TV; for the 30% reserve, negotiate binding tag-along
               and exit rights upfront.
@@ -442,7 +426,7 @@ export const Slide10: React.FC = () => {
         </div>
 
         <div
-          className="px-6 py-4 rounded-[16px] bg-[#101B30]/52 border border-[#F3EFE7]/12 backdrop-blur-lg animate-fade-up overflow-x-auto"
+          className="px-6 py-3.5 rounded-[16px] bg-[#101B30]/52 border border-[#F3EFE7]/12 backdrop-blur-lg animate-fade-up overflow-x-auto"
           style={{ animationDelay: '180ms' }}
         >
           <table className="w-full border-collapse">
@@ -470,7 +454,7 @@ export const Slide10: React.FC = () => {
                     }`}
                   >
                     <td
-                      className={`py-[11px] px-3 text-[14px] text-[#F3EFE7] font-semibold w-[38%] ${
+                      className={`py-[9px] px-3 text-[13.5px] text-[#F3EFE7] font-semibold w-[38%] ${
                         idx < remainingRisks.length - 1
                           ? 'border-b border-[#F3EFE7]/6'
                           : ''
@@ -479,7 +463,7 @@ export const Slide10: React.FC = () => {
                       {r.factor}
                     </td>
                     <td
-                      className={`py-[11px] px-3 text-[14px] ${
+                      className={`py-[9px] px-3 text-[13.5px] ${
                         isActive ? 'text-[#F3EFE7]' : 'text-[#A9B0BC]'
                       } ${
                         idx < remainingRisks.length - 1
@@ -503,72 +487,62 @@ export const Slide10: React.FC = () => {
             Source: Group 7 Risk &amp; Regulatory Mitigation Framework (Research Report)
           </div>
         }
-        onOpenNotes={() => setNotesOpen(true)}
-      />
-
-      <NotesDrawer
-        open={notesOpen}
-        onClose={() => setNotesOpen(false)}
-        notes={meta.notes}
-        slideTitle={meta.title}
       />
     </div>
   );
 };
 
 export const Slide11: React.FC = () => {
-  const [notesOpen, setNotesOpen] = useState(false);
   const meta = SLIDES_META[10];
 
   return (
     <div
-      className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden text-[#F3EFE7]"
+      className="relative w-full sm:h-full flex flex-col justify-between overflow-x-hidden sm:overflow-hidden text-[#F3EFE7]"
       style={{
         background: 'radial-gradient(circle at 80% 15%, #101B30 0%, #080A0F 65%)',
       }}
     >
-      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-2 lg:pb-6 lg:h-full">
-        <div className="flex flex-wrap justify-between items-center gap-3 mb-3">
-          <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.22em] uppercase text-[#D9B56D]">
-            <span className="w-6 h-px bg-[#D9B56D]" aria-hidden="true" />
-            <span>{meta.tag}</span>
-          </div>
+      <SlideTopBar
+        slideTag={meta.tag}
+        rightSlot={
           <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#D9B56D] px-3.5 py-1.5 rounded-full bg-[#D9B56D]/14 border border-[#D9B56D]/45">
             FORMAL MANDATE PROPOSAL
           </div>
-        </div>
+        }
+      />
 
-        <h2 className="font-display text-[36px] md:text-[44px] font-semibold leading-[1.05] text-[#F3EFE7] mb-5 animate-fade-up">
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col justify-center px-6 sm:px-[56px] py-2">
+        <h2 className="font-display text-[34px] sm:text-[42px] font-semibold leading-[1.05] text-[#F3EFE7] mb-4 animate-fade-up">
           Accessibility. Discipline. Flexibility.
         </h2>
 
         <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-[18px] animate-fade-up"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 animate-fade-up"
           style={{ animationDelay: '90ms' }}
         >
-          <div className="px-5 py-4 rounded-[14px] bg-[#101B30]/65 border border-[#D9B56D]/30">
-            <div className="font-mono-tech text-[12px] tracking-[0.18em] text-[#D9B56D] mb-1.5">
+          <div className="px-5 py-3.5 rounded-[14px] bg-[#101B30]/65 border border-[#D9B56D]/30">
+            <div className="font-mono-tech text-[12px] tracking-[0.18em] text-[#D9B56D] mb-1">
               01 · ACCESSIBILITY
             </div>
-            <div className="text-[13.5px] text-[#F3EFE7] leading-[1.45]">
+            <div className="text-[13.5px] text-[#F3EFE7] leading-[1.42]">
               A listed, currently tradeable investment vehicle with transparent pricing.
             </div>
           </div>
 
-          <div className="px-5 py-4 rounded-[14px] bg-[#101B30]/65 border border-[#D9B56D]/30">
-            <div className="font-mono-tech text-[12px] tracking-[0.18em] text-[#D9B56D] mb-1.5">
+          <div className="px-5 py-3.5 rounded-[14px] bg-[#101B30]/65 border border-[#D9B56D]/30">
+            <div className="font-mono-tech text-[12px] tracking-[0.18em] text-[#D9B56D] mb-1">
               02 · DISCIPLINE
             </div>
-            <div className="text-[13.5px] text-[#F3EFE7] leading-[1.45]">
+            <div className="text-[13.5px] text-[#F3EFE7] leading-[1.42]">
               No immediate commitment to an expensive, illiquid private franchise.
             </div>
           </div>
 
-          <div className="px-5 py-4 rounded-[14px] bg-[#101B30]/65 border border-[#D9B56D]/30">
-            <div className="font-mono-tech text-[12px] tracking-[0.18em] text-[#D9B56D] mb-1.5">
+          <div className="px-5 py-3.5 rounded-[14px] bg-[#101B30]/65 border border-[#D9B56D]/30">
+            <div className="font-mono-tech text-[12px] tracking-[0.18em] text-[#D9B56D] mb-1">
               03 · FLEXIBILITY
             </div>
-            <div className="text-[13.5px] text-[#F3EFE7] leading-[1.45]">
+            <div className="text-[13.5px] text-[#F3EFE7] leading-[1.42]">
               Capital can be redirected into Sun TV if the conditional opportunity
               does not materialise.
             </div>
@@ -576,58 +550,58 @@ export const Slide11: React.FC = () => {
         </div>
 
         <div
-          className="grid grid-cols-1 md:grid-cols-[1fr_1.15fr] gap-[22px] mb-[18px] animate-fade-up"
+          className="grid grid-cols-1 sm:grid-cols-[1fr_1.15fr] gap-5 mb-4 animate-fade-up"
           style={{ animationDelay: '170ms' }}
         >
-          <div className="px-[22px] py-[18px] rounded-[14px] bg-[#101B30]/52 border border-[#F3EFE7]/12">
-            <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#D9B56D] mb-2.5">
+          <div className="px-5 py-4 rounded-[14px] bg-[#101B30]/52 border border-[#F3EFE7]/12">
+            <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#D9B56D] mb-2">
               Final Allocation Recommendation
             </div>
             <table className="w-full border-collapse">
               <thead>
                 <tr>
-                  <th className="text-left font-mono-tech text-[10px] text-[#A9B0BC] pb-2 border-b border-[#F3EFE7]/12">
+                  <th className="text-left font-mono-tech text-[10px] text-[#A9B0BC] pb-1.5 border-b border-[#F3EFE7]/12">
                     Investment
                   </th>
-                  <th className="text-left font-mono-tech text-[10px] text-[#A9B0BC] pb-2 border-b border-[#F3EFE7]/12">
+                  <th className="text-left font-mono-tech text-[10px] text-[#A9B0BC] pb-1.5 border-b border-[#F3EFE7]/12">
                     Amount
                   </th>
-                  <th className="text-right font-mono-tech text-[10px] text-[#A9B0BC] pb-2 border-b border-[#F3EFE7]/12">
+                  <th className="text-right font-mono-tech text-[10px] text-[#A9B0BC] pb-1.5 border-b border-[#F3EFE7]/12">
                     Status
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="py-[9px] text-[14px] border-b border-[#F3EFE7]/6 text-[#F3EFE7]">
+                  <td className="py-2 text-[14px] border-b border-[#F3EFE7]/6 text-[#F3EFE7]">
                     Sun TV Network
                   </td>
-                  <td className="py-[9px] text-[14px] border-b border-[#F3EFE7]/6 font-mono-tech text-[#D9B56D] font-semibold">
+                  <td className="py-2 text-[14px] border-b border-[#F3EFE7]/6 font-mono-tech text-[#D9B56D] font-semibold">
                     USD 3.5M
                   </td>
-                  <td className="py-[9px] text-[13px] border-b border-[#F3EFE7]/6 text-[#A9B0BC] text-right">
+                  <td className="py-2 text-[13px] border-b border-[#F3EFE7]/6 text-[#A9B0BC] text-right">
                     Primary investment
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-[9px] text-[14px] border-b border-[#F3EFE7]/6 text-[#F3EFE7]">
+                  <td className="py-2 text-[14px] border-b border-[#F3EFE7]/6 text-[#F3EFE7]">
                     Franchise opportunity
                   </td>
-                  <td className="py-[9px] text-[14px] border-b border-[#F3EFE7]/6 font-mono-tech text-[#D9B56D] font-semibold">
+                  <td className="py-2 text-[14px] border-b border-[#F3EFE7]/6 font-mono-tech text-[#D9B56D] font-semibold">
                     USD 1.5M
                   </td>
-                  <td className="py-[9px] text-[13px] border-b border-[#F3EFE7]/6 text-[#A9B0BC] text-right">
+                  <td className="py-2 text-[13px] border-b border-[#F3EFE7]/6 text-[#A9B0BC] text-right">
                     Conditional reserve
                   </td>
                 </tr>
                 <tr>
-                  <td className="pt-2.5 text-[14px] border-t border-[#D9B56D]/40 font-bold text-[#F3EFE7]">
+                  <td className="pt-2 text-[14px] border-t border-[#D9B56D]/40 font-bold text-[#F3EFE7]">
                     Total Mandate
                   </td>
-                  <td className="pt-2.5 text-[14px] border-t border-[#D9B56D]/40 font-bold font-mono-tech text-[#D9B56D]">
+                  <td className="pt-2 text-[14px] border-t border-[#D9B56D]/40 font-bold font-mono-tech text-[#D9B56D]">
                     USD 5.0M
                   </td>
-                  <td className="pt-2.5 text-[13px] border-t border-[#D9B56D]/40 font-bold text-[#A9B0BC] text-right">
+                  <td className="pt-2 text-[13px] border-t border-[#D9B56D]/40 font-bold text-[#A9B0BC] text-right">
                     Five-year mandate
                   </td>
                 </tr>
@@ -635,8 +609,8 @@ export const Slide11: React.FC = () => {
             </table>
           </div>
 
-          <div className="px-[22px] py-[18px] rounded-[14px] bg-[#101B30]/52 border border-[#F3EFE7]/12">
-            <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#D9B56D] mb-2.5">
+          <div className="px-5 py-4 rounded-[14px] bg-[#101B30]/52 border border-[#F3EFE7]/12">
+            <div className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#D9B56D] mb-2">
               Execution &amp; Repatriable Exit Pathways
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -644,7 +618,7 @@ export const Slide11: React.FC = () => {
                 <h4 className="text-[13px] font-bold text-[#F3EFE7] mb-1.5">
                   Sun TV Network (Listed)
                 </h4>
-                <ul className="space-y-1 text-[12.5px] text-[#A9B0BC] leading-[1.5]">
+                <ul className="space-y-1 text-[12.5px] text-[#A9B0BC] leading-[1.45]">
                   <li>
                     <span className="text-[#287BFF] mr-1">&rarr;</span>Eligible NRI
                     repatriable PIS route
@@ -663,7 +637,7 @@ export const Slide11: React.FC = () => {
                 <h4 className="text-[13px] font-bold text-[#F3EFE7] mb-1.5">
                   Private Franchise (Reserve)
                 </h4>
-                <ul className="space-y-1 text-[12.5px] text-[#A9B0BC] leading-[1.5]">
+                <ul className="space-y-1 text-[12.5px] text-[#A9B0BC] leading-[1.45]">
                   <li>
                     <span className="text-[#287BFF] mr-1">&rarr;</span>Negotiated
                     minority investment
@@ -683,7 +657,7 @@ export const Slide11: React.FC = () => {
         </div>
 
         <div
-          className="px-6 py-4 rounded-[14px] border-l-[3px] border-[#D9B56D] font-display italic text-[19px] md:text-[21px] leading-[1.3] text-[#F3EFE7] animate-fade-up"
+          className="px-6 py-3.5 rounded-[14px] border-l-[3px] border-[#D9B56D] font-display italic text-[18.5px] sm:text-[20px] leading-[1.28] text-[#F3EFE7] animate-fade-up"
           style={{
             background:
               'linear-gradient(90deg, rgba(217,181,109,0.18) 0%, rgba(16,27,48,0.82) 100%)',
@@ -702,25 +676,16 @@ export const Slide11: React.FC = () => {
             Subject to NRI PIS eligibility, FEMA, BCCI, and tax counsel verification.
           </div>
         }
-        onOpenNotes={() => setNotesOpen(true)}
-      />
-
-      <NotesDrawer
-        open={notesOpen}
-        onClose={() => setNotesOpen(false)}
-        notes={meta.notes}
-        slideTitle={meta.title}
       />
     </div>
   );
 };
 
 export const Slide12: React.FC = () => {
-  const [notesOpen, setNotesOpen] = useState(false);
   const meta = SLIDES_META[11];
 
   return (
-    <div className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
+    <div className="relative w-full sm:h-full flex flex-col justify-between overflow-x-hidden sm:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
       <SlideBackdrop
         imageSrc={meta.bgImage}
         imageAlt={meta.bgAlt}
@@ -729,21 +694,21 @@ export const Slide12: React.FC = () => {
 
       <SlideTopBar slideTag={meta.tag} />
 
-      <div className="relative z-10 py-14 lg:py-0 lg:h-[calc(100%-140px)] min-h-[380px] flex flex-col items-center justify-center text-center px-6 sm:px-8 md:px-20">
+      <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center justify-center text-center px-6 sm:px-20 py-10 sm:py-0">
         <div
-          className="font-mono-tech text-[12px] sm:text-[13px] md:text-[14px] tracking-[0.22em] sm:tracking-[0.28em] uppercase text-[#A9B0BC] mb-2.5 animate-fade-up"
+          className="font-mono-tech text-[12px] sm:text-[14px] tracking-[0.22em] sm:tracking-[0.28em] uppercase text-[#A9B0BC] mb-2.5 animate-fade-up"
           style={{ animationDelay: '70ms' }}
         >
           THE GAME IS BIGGER THAN THE BOUNDARY.
         </div>
         <div
-          className="font-mono-tech text-[13px] sm:text-[14px] md:text-[16px] tracking-[0.2em] sm:tracking-[0.26em] uppercase text-[#D9B56D] mb-7 animate-fade-up"
+          className="font-mono-tech text-[13px] sm:text-[16px] tracking-[0.2em] sm:tracking-[0.26em] uppercase text-[#D9B56D] mb-7 animate-fade-up"
           style={{ animationDelay: '150ms' }}
         >
           THE OPPORTUNITY IS BIGGER THAN THE GAME.
         </div>
         <h1
-          className="font-display text-[52px] sm:text-[68px] lg:text-[86px] font-semibold leading-none text-[#F3EFE7] mb-7 animate-fade-up"
+          className="font-display text-[52px] sm:text-[86px] font-semibold leading-none text-[#F3EFE7] mb-7 animate-fade-up"
           style={{
             textShadow: '0 12px 48px rgba(0,0,0,0.8)',
             animationDelay: '230ms',
@@ -766,14 +731,6 @@ export const Slide12: React.FC = () => {
             Section B &nbsp;|&nbsp; IIM Rohtak
           </div>
         }
-        onOpenNotes={() => setNotesOpen(true)}
-      />
-
-      <NotesDrawer
-        open={notesOpen}
-        onClose={() => setNotesOpen(false)}
-        notes={meta.notes}
-        slideTitle={meta.title}
       />
     </div>
   );

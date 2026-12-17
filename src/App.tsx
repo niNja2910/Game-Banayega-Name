@@ -43,7 +43,7 @@ export default function App() {
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [scale, setScale] = useState(1);
   const [scrollScale, setScrollScale] = useState(1);
-  const [isDesktopStage, setIsDesktopStage] = useState(true);
+  const [isLandscapeStage, setIsLandscapeStage] = useState(true);
   const scrollRefs = useRef<(HTMLElement | null)[]>([]);
 
   const totalSlides = SLIDE_COMPONENTS.length;
@@ -52,14 +52,14 @@ export default function App() {
     const updateScale = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const desktop = vw >= 1024;
-      setIsDesktopStage(desktop);
-      if (desktop) {
-        const availW = vw - 32;
-        const availH = vh - 96;
-        const nextScale = Math.min(availW / 1280, availH / 720, 1.35);
-        setScale(Math.max(nextScale, 0.45));
-        setScrollScale(Math.min((vw - 64) / 1280, 1));
+      const landscape = vw >= 640;
+      setIsLandscapeStage(landscape);
+      if (landscape) {
+        const availW = vw - 24;
+        const availH = vh - 76;
+        const nextScale = Math.min(availW / 1280, availH / 720, 1.45);
+        setScale(Math.max(nextScale, 0.35));
+        setScrollScale(Math.min((vw - 48) / 1280, 1.1));
       } else {
         setScale(1);
         setScrollScale(1);
@@ -155,10 +155,10 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#080A0F] text-[#F3EFE7] relative flex flex-col">
       {viewMode === 'deck' ? (
-        <main className="w-full flex-1 flex flex-col items-center pb-[84px] pt-3 px-3 sm:px-5 overflow-x-hidden">
-          {isDesktopStage ? (
+        <main className="w-full flex-1 flex flex-col items-center pb-[68px] pt-2 px-3 overflow-x-hidden">
+          {isLandscapeStage ? (
             <div
-              className="my-auto relative shrink-0 rounded-[14px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
+              className="my-auto relative shrink-0 rounded-[12px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
               style={{
                 width: `${1280 * scale}px`,
                 height: `${720 * scale}px`,
@@ -180,14 +180,14 @@ export default function App() {
           ) : (
             <div
               key={currentSlide}
-              className="my-auto w-full max-w-[820px] rounded-[16px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)] animate-slide-reveal"
+              className="my-auto w-full max-w-[600px] rounded-[16px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)] animate-slide-reveal"
             >
               <ActiveSlideComponent />
             </div>
           )}
         </main>
       ) : (
-        <main className="w-full px-3 sm:px-4 md:px-8 pt-6 md:pt-8 pb-28 space-y-8 md:space-y-10 max-w-[1340px] mx-auto">
+        <main className="w-full px-3 sm:px-6 pt-6 pb-24 space-y-8 max-w-[1380px] mx-auto">
           {SLIDE_COMPONENTS.map((SlideComp, idx) => (
             <section
               key={SLIDES_META[idx].id}
@@ -198,9 +198,9 @@ export default function App() {
               aria-label={SLIDES_META[idx].title}
               className="w-full flex justify-center"
             >
-              {isDesktopStage ? (
+              {isLandscapeStage ? (
                 <div
-                  className="relative rounded-[14px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
+                  className="relative rounded-[12px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
                   style={{
                     width: `${1280 * scrollScale}px`,
                     height: `${720 * scrollScale}px`,
@@ -218,7 +218,7 @@ export default function App() {
                   </div>
                 </div>
               ) : (
-                <div className="w-full max-w-[820px] rounded-[16px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)]">
+                <div className="w-full max-w-[600px] rounded-[16px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)]">
                   <SlideComp />
                 </div>
               )}
