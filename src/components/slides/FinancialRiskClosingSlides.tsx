@@ -17,12 +17,12 @@ export const Slide09: React.FC = () => {
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden text-[#F3EFE7]"
+      className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden text-[#F3EFE7]"
       style={{
         background: 'radial-gradient(circle at 80% 80%, #101B30 0%, #080A0F 65%)',
       }}
     >
-      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-6 h-full">
+      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-2 lg:pb-6 lg:h-full">
         <div className="flex flex-wrap justify-between items-center gap-3 mb-3.5">
           <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.22em] uppercase text-[#D9B56D]">
             <span className="w-6 h-px bg-[#D9B56D]" aria-hidden="true" />
@@ -375,12 +375,12 @@ export const Slide10: React.FC = () => {
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden text-[#F3EFE7]"
+      className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden text-[#F3EFE7]"
       style={{
         background: 'radial-gradient(circle at 50% 10%, #101B30 0%, #080A0F 65%)',
       }}
     >
-      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-6 h-full">
+      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-2 lg:pb-6 lg:h-full">
         <div className="flex flex-wrap justify-between items-center gap-3 mb-3.5">
           <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.22em] uppercase text-[#D9B56D]">
             <span className="w-6 h-px bg-[#D9B56D]" aria-hidden="true" />
@@ -522,12 +522,12 @@ export const Slide11: React.FC = () => {
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden text-[#F3EFE7]"
+      className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden text-[#F3EFE7]"
       style={{
         background: 'radial-gradient(circle at 80% 15%, #101B30 0%, #080A0F 65%)',
       }}
     >
-      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-6 h-full">
+      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-2 lg:pb-6 lg:h-full">
         <div className="flex flex-wrap justify-between items-center gap-3 mb-3">
           <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.22em] uppercase text-[#D9B56D]">
             <span className="w-6 h-px bg-[#D9B56D]" aria-hidden="true" />
@@ -720,7 +720,7 @@ export const Slide12: React.FC = () => {
   const meta = SLIDES_META[11];
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
+    <div className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
       <SlideBackdrop
         imageSrc={meta.bgImage}
         imageAlt={meta.bgAlt}
@@ -729,21 +729,21 @@ export const Slide12: React.FC = () => {
 
       <SlideTopBar slideTag={meta.tag} />
 
-      <div className="relative z-10 h-[calc(100%-140px)] min-h-[420px] flex flex-col items-center justify-center text-center px-8 md:px-20">
+      <div className="relative z-10 py-14 lg:py-0 lg:h-[calc(100%-140px)] min-h-[380px] flex flex-col items-center justify-center text-center px-6 sm:px-8 md:px-20">
         <div
-          className="font-mono-tech text-[13px] md:text-[14px] tracking-[0.28em] uppercase text-[#A9B0BC] mb-2.5 animate-fade-up"
+          className="font-mono-tech text-[12px] sm:text-[13px] md:text-[14px] tracking-[0.22em] sm:tracking-[0.28em] uppercase text-[#A9B0BC] mb-2.5 animate-fade-up"
           style={{ animationDelay: '70ms' }}
         >
           THE GAME IS BIGGER THAN THE BOUNDARY.
         </div>
         <div
-          className="font-mono-tech text-[14px] md:text-[16px] tracking-[0.26em] uppercase text-[#D9B56D] mb-7 animate-fade-up"
+          className="font-mono-tech text-[13px] sm:text-[14px] md:text-[16px] tracking-[0.2em] sm:tracking-[0.26em] uppercase text-[#D9B56D] mb-7 animate-fade-up"
           style={{ animationDelay: '150ms' }}
         >
           THE OPPORTUNITY IS BIGGER THAN THE GAME.
         </div>
         <h1
-          className="font-display text-[64px] md:text-[86px] font-semibold leading-none text-[#F3EFE7] mb-7 animate-fade-up"
+          className="font-display text-[52px] sm:text-[68px] lg:text-[86px] font-semibold leading-none text-[#F3EFE7] mb-7 animate-fade-up"
           style={{
             textShadow: '0 12px 48px rgba(0,0,0,0.8)',
             animationDelay: '230ms',

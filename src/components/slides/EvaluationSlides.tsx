@@ -16,12 +16,12 @@ export const Slide03: React.FC = () => {
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden text-[#F3EFE7]"
+      className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden text-[#F3EFE7]"
       style={{
         background: 'radial-gradient(circle at 75% 20%, #101B30 0%, #080A0F 65%)',
       }}
     >
-      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-6 h-full">
+      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-2 lg:pb-6 lg:h-full">
         <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
           <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.22em] uppercase text-[#D9B56D]">
             <span className="w-6 h-px bg-[#D9B56D]" aria-hidden="true" />
@@ -251,7 +251,7 @@ export const Slide04: React.FC = () => {
   }[ticketTier];
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
+    <div className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
       <SlideBackdrop
         imageSrc={meta.bgImage}
         imageAlt={meta.bgAlt}
@@ -455,7 +455,7 @@ export const Slide05: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
+    <div className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
       <SlideBackdrop
         imageSrc={meta.bgImage}
         imageAlt={meta.bgAlt}

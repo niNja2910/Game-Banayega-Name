@@ -56,9 +56,9 @@ export default function App() {
       setIsDesktopStage(desktop);
       if (desktop) {
         const availW = vw - 32;
-        const availH = vh - 86;
+        const availH = vh - 96;
         const nextScale = Math.min(availW / 1280, availH / 720, 1.35);
-        setScale(Math.max(nextScale, 0.5));
+        setScale(Math.max(nextScale, 0.45));
         setScrollScale(Math.min((vw - 64) / 1280, 1));
       } else {
         setScale(1);
@@ -153,40 +153,41 @@ export default function App() {
   const ActiveSlideComponent = SLIDE_COMPONENTS[currentSlide];
 
   return (
-    <div className="min-h-screen bg-[#080A0F] text-[#F3EFE7] relative">
+    <div className="min-h-screen bg-[#080A0F] text-[#F3EFE7] relative flex flex-col">
       {viewMode === 'deck' ? (
-        <main className="w-full min-h-screen flex items-center justify-center pb-[72px] pt-3 px-4 overflow-x-hidden">
+        <main className="w-full flex-1 flex flex-col items-center pb-[84px] pt-3 px-3 sm:px-5 overflow-x-hidden">
           {isDesktopStage ? (
             <div
-              className="relative shrink-0 rounded-[14px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
+              className="my-auto relative shrink-0 rounded-[14px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
               style={{
                 width: `${1280 * scale}px`,
                 height: `${720 * scale}px`,
               }}
             >
               <div
-                key={currentSlide}
-                className="origin-top-left animate-slide-reveal"
+                className="origin-top-left"
                 style={{
                   width: '1280px',
                   height: '720px',
                   transform: `scale(${scale})`,
                 }}
               >
-                <ActiveSlideComponent />
+                <div key={currentSlide} className="w-full h-full animate-slide-reveal">
+                  <ActiveSlideComponent />
+                </div>
               </div>
             </div>
           ) : (
             <div
               key={currentSlide}
-              className="w-full max-w-[820px] min-h-[580px] rounded-[16px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)] animate-slide-reveal"
+              className="my-auto w-full max-w-[820px] rounded-[16px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)] animate-slide-reveal"
             >
               <ActiveSlideComponent />
             </div>
           )}
         </main>
       ) : (
-        <main className="w-full px-4 md:px-8 pt-8 pb-28 space-y-10 max-w-[1340px] mx-auto">
+        <main className="w-full px-3 sm:px-4 md:px-8 pt-6 md:pt-8 pb-28 space-y-8 md:space-y-10 max-w-[1340px] mx-auto">
           {SLIDE_COMPONENTS.map((SlideComp, idx) => (
             <section
               key={SLIDES_META[idx].id}
@@ -217,7 +218,7 @@ export default function App() {
                   </div>
                 </div>
               ) : (
-                <div className="w-full min-h-[540px] rounded-[16px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)]">
+                <div className="w-full max-w-[820px] rounded-[16px] overflow-hidden border border-[#D9B56D]/20 shadow-[0_20px_60px_rgba(0,0,0,0.75)]">
                   <SlideComp />
                 </div>
               )}

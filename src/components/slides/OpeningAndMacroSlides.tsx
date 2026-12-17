@@ -13,7 +13,7 @@ export const Slide01: React.FC<SlideProps> = () => {
   const meta = SLIDES_META[0];
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
+    <div className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
       <SlideBackdrop
         imageSrc={meta.bgImage}
         imageAlt={meta.bgAlt}
@@ -39,7 +39,7 @@ export const Slide01: React.FC<SlideProps> = () => {
         </div>
 
         <h1
-          className="font-display font-semibold text-[48px] md:text-[72px] leading-[0.95] tracking-[-0.02em] text-[#F3EFE7] mb-[18px] animate-fade-up"
+          className="font-display font-semibold text-[42px] sm:text-[56px] lg:text-[72px] leading-[0.95] tracking-[-0.02em] text-[#F3EFE7] mb-[18px] animate-fade-up"
           style={{
             textShadow: '0 12px 40px rgba(0,0,0,0.75)',
             animationDelay: '130ms',
@@ -139,7 +139,7 @@ export const Slide02: React.FC<SlideProps> = () => {
   const activeEngine = REVENUE_ENGINES.find((e) => e.name === selectedEngine);
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
+    <div className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
       <SlideBackdrop
         imageSrc={meta.bgImage}
         imageAlt={meta.bgAlt}
@@ -165,18 +165,18 @@ export const Slide02: React.FC<SlideProps> = () => {
 
       <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[26px] grid grid-cols-1 lg:grid-cols-[650px_1fr] gap-6 lg:gap-[40px] items-start">
         <div>
-          <h2 className="font-display text-[32px] md:text-[42px] font-semibold leading-[1.08] text-[#F3EFE7] mb-3.5 animate-fade-up">
+          <h2 className="font-display text-[30px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.08] text-[#F3EFE7] mb-3 animate-fade-up">
             What if your next investment opportunity was an entire sporting ecosystem?
           </h2>
           <div
-            className="text-[16px] font-normal text-[#D9B56D] tracking-[0.02em] mb-7 animate-fade-up"
+            className="text-[16px] font-normal text-[#D9B56D] tracking-[0.02em] mb-5 animate-fade-up"
             style={{ animationDelay: '90ms' }}
           >
             India is not simply watching sport. It is monetising attention.
           </div>
 
           <div
-            className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7 animate-fade-up"
+            className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5 animate-fade-up"
             style={{ animationDelay: '170ms' }}
           >
             <div className="px-5 py-[22px] rounded-[14px] bg-[#101B30]/68 border border-[#D9B56D]/25 backdrop-blur-lg shadow-[0_18px_40px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 hover:border-[#D9B56D] transition-all">

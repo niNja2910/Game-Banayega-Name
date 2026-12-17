@@ -18,12 +18,12 @@ export const Slide06: React.FC = () => {
 
   return (
     <div
-      className="relative w-full h-full overflow-hidden text-[#F3EFE7]"
+      className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden text-[#F3EFE7]"
       style={{
         background: 'radial-gradient(circle at 20% 20%, #101B30 0%, #080A0F 65%)',
       }}
     >
-      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-6 h-full">
+      <div className="relative z-10 px-6 md:px-[56px] pt-6 md:pt-[30px] pb-2 lg:pb-6 lg:h-full">
         <div className="flex flex-wrap justify-between items-center gap-3 mb-3.5">
           <div className="inline-flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.22em] uppercase text-[#D9B56D]">
             <span className="w-6 h-px bg-[#D9B56D]" aria-hidden="true" />
@@ -261,7 +261,7 @@ export const Slide07: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
+    <div className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
       <SlideBackdrop
         imageSrc={meta.bgImage}
         imageAlt={meta.bgAlt}
@@ -393,7 +393,7 @@ export const Slide08: React.FC = () => {
   const allMet = metConditions.length === 4;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
+    <div className="relative w-full lg:h-full overflow-x-hidden lg:overflow-hidden bg-[#080A0F] text-[#F3EFE7]">
       <SlideBackdrop
         imageSrc={meta.bgImage}
         imageAlt={meta.bgAlt}
@@ -420,9 +420,9 @@ export const Slide08: React.FC = () => {
         className="relative z-10 px-6 md:px-[56px] mb-[22px] animate-fade-up"
         style={{ animationDelay: '100ms' }}
       >
-        <div className="h-[44px] rounded-[12px] overflow-hidden flex border border-[#F3EFE7]/18 shadow-[0_12px_32px_rgba(0,0,0,0.6)]">
+        <div className="sm:h-[44px] rounded-[12px] overflow-hidden flex flex-col sm:flex-row border border-[#F3EFE7]/18 shadow-[0_12px_32px_rgba(0,0,0,0.6)]">
           <div
-            className="w-[70%] text-[#080A0F] flex items-center justify-between px-3 md:px-[22px] font-mono-tech font-bold text-[11px] md:text-[14px] animate-bar-fill"
+            className="w-full sm:w-[70%] py-2.5 sm:py-0 text-[#080A0F] flex items-center justify-between px-4 md:px-[22px] font-mono-tech font-bold text-[12px] md:text-[14px] animate-bar-fill"
             style={{
               background: 'linear-gradient(90deg, #B88E3D, #D9B56D)',
             }}
@@ -433,7 +433,7 @@ export const Slide08: React.FC = () => {
             </span>
           </div>
           <div
-            className="w-[30%] text-[#F3EFE7] flex items-center justify-between px-2.5 md:px-[18px] font-mono-tech font-bold text-[11px] md:text-[14px]"
+            className="w-full sm:w-[30%] py-2.5 sm:py-0 text-[#F3EFE7] flex items-center justify-between px-4 md:px-[18px] font-mono-tech font-bold text-[12px] md:text-[14px]"
             style={{
               background: 'linear-gradient(90deg, #1A56C4, #287BFF)',
             }}

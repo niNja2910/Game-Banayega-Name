@@ -33,7 +33,7 @@ export const NotesDrawer: React.FC<NotesDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Presenter script and notes for ${slideTitle}`}
-      className="absolute inset-0 z-50 flex flex-col justify-center gap-6 px-8 py-10 md:px-[72px] md:py-[56px] bg-[#080A0F]/94 backdrop-blur-xl animate-slide-reveal overflow-y-auto"
+      className="fixed inset-0 lg:absolute lg:inset-0 z-50 flex flex-col justify-start lg:justify-center gap-6 px-6 py-14 sm:px-10 md:px-[72px] md:py-[56px] bg-[#080A0F]/95 backdrop-blur-xl animate-slide-reveal overflow-y-auto"
     >
       <button
         type="button"
